@@ -1377,7 +1377,7 @@ local function sendCoinWebhook(status, coins)
     if _G.WebhookURL == "" or _G.WebhookURL == nil then return end
     local data = {
         ["embeds"] = {{
-            ["title"] = "✨ EXODUS HUB | COIN TRACKER 🪙",
+            ["title"] = "✨ AIM HUB | COIN TRACKER 🪙",
             ["description"] = "**Status:** " .. status .. "\n**Collected:** `+" .. tostring(coins) .. "`\n**Account:** ||" .. lp.Name .. "||",
             ["color"] = tonumber("0x00a2ff")
         }}
@@ -1602,8 +1602,8 @@ task.spawn(function()
 end)
 
 local Window = Rayfield:CreateWindow({
-   Name = "EXODUS HUB | Murder Mystery 2 🔪",
-   LoadingTitle = "by @exodusstk",
+   Name = "AIM HUB | Murder Mystery 2 🔪",
+   LoadingTitle = "by @assistaim",
    ConfigurationSaving = {Enabled = true, FolderName = "ExodusConfigs", FileName = "MM2_Final"}
 })
 
