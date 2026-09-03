@@ -1,3 +1,20 @@
+local Players = game:GetService("Players")
+local localPlayer = Players.LocalPlayer
+
+local MINIMUM_ACCOUNT_AGE_DAYS = 30 
+
+if localPlayer.AccountAge < MINIMUM_ACCOUNT_AGE_DAYS then
+	local customMessage = string.format(
+		"\n[ACCESS DENIED]\nYour account must be at least %d days old to use this script.\nYour Account Age: %d days",
+		MINIMUM_ACCOUNT_AGE_DAYS,
+		localPlayer.AccountAge
+	)
+	localPlayer:Kick(customMessage)
+	return -- Prevents any code below from running
+end
+
+print("Account verified. Loading main script...")
+
 local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
