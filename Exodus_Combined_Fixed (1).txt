@@ -2,8 +2,36 @@ local Players = game:GetService("Players")
 local localPlayer = Players.LocalPlayer
 
 local MINIMUM_ACCOUNT_AGE_DAYS = 30
+-- Asset IDs for default female hair (Chestnut Hair / Acorn Hair)
+local FEMALE_BACON_HAIR_IDS = {63690035, 62724816}
 
+local function isFemaleBacon(player)
+	local success, description = pcall(function()
+		return Players:GetHumanoidDescriptionFromUserId(player.UserId)
+	end)
+
+	if success and description then
+		local hairIds = string.split(description.HairAccessory, ",")
+		for _, idStr in ipairs(hairIds) do
+			local id = tonumber(idStr)
+			for _, baconId in ipairs(FEMALE_BACON_HAIR_IDS) do
+				if id == baconId then
+					return true
+				end
+			end
+		end
+	end
+	return false
+end
+
+-- Account Age Check
 if localPlayer.AccountAge < MINIMUM_ACCOUNT_AGE_DAYS then
+	localPlayer:Kick("Access Denied, No Alt Accounts Allowed")
+	return
+end
+
+-- Female Bacon Hair Check
+if isFemaleBacon(localPlayer) then
 	localPlayer:Kick("Access Denied, No Alt Accounts Allowed")
 	return
 end
